@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+.vercel/
+.claude/
+*.log
+*.pem
+*.key
+reglages.local.json
+.DS_Store
+Thumbs.db
