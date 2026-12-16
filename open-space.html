@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>L'atelier — open space de l'équipe</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/open-space.css">
+  <script type="module" src="js/open-space.js"></script>
+</head>
+<body>
+  <a class="skip" href="#scene">Aller à la scène</a>
+
+  <!-- En-tête : téléphone seulement (sous 700 px). Sur ordinateur la scène occupe toute la fenêtre et ces éléments sont dans l'encart haut gauche. -->
+  <header class="haut">
+    <div class="marque">
+      <span class="sceau" aria-hidden="true"></span>
+      <div>
+        <p class="titre">Open space</p>
+        <p class="sous">Ton atelier web</p>
+      </div>
+    </div>
+    <p class="indicateur" data-etat="connexion" role="status"><span class="pastille" aria-hidden="true"></span><span class="indicateur-texte">Connexion…</span></p>
+    <nav aria-label="Navigation">
+      <ul>
+        <li><a class="lien-accueil" href="/">Retour à l'accueil</a></li>
+        <li><button type="button" class="lien b-mouvement" aria-pressed="false">Moins d'animations</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Message hors ligne : collé en haut de la fenêtre sur téléphone ; sur ordinateur le script le range dans l'encart bas gauche -->
+  <p class="bandeau" id="bandeau" role="status" hidden><span class="pastille" aria-hidden="true"></span><span id="bandeau-texte">Atelier hors ligne : lance <code>demarrer.cmd</code></span></p>
+
+  <main>
+    <section class="ecran" id="ecran-1" aria-labelledby="t-ecran-1">
+      <h1 id="t-ecran-1">L'atelier en direct</h1>
+      <p class="intro" id="resume"></p>
+
+      <!-- Appairage : page en ligne (coller ou révoquer la clé) ; page locale (créer, remplacer ou révoquer la clé). Rempli par le script. -->
+      <section class="appairage" id="appairage" aria-labelledby="t-app" hidden></section>
+
+      <!-- Téléphone : ces blocs restent ici, dans l'ordre. Ordinateur : le script les range dans les encarts (même éléments, rien n'est dupliqué). -->
+      <section class="alerte-usage" id="alerte-usage" aria-labelledby="alerte-usage-titre" hidden></section>
+      <p class="note-usage" id="usage-note" hidden></p>
+      <div class="reunion-zone" id="reunion-zone"></div>
+      <section class="bandeau-reunion" id="bandeau-reunion" aria-label="Réunion en cours" hidden></section>
+      <p class="msg-reunion" id="msg-reunion" role="status" hidden></p>
+
+      <section class="demandes" id="demandes" aria-labelledby="t-dem">
+        <h3 id="t-dem" tabindex="-1"><span id="t-dem-txt">Demandes d'autorisation en attente</span> <span class="compte" id="n-dem" aria-label="0 demande">0</span></h3>
+        <p class="note">Les agents qui attendent ton accord font la queue devant ton bureau, dans l'ordre d'arrivée. Chaque réponse vaut pour cette seule action.</p>
+        <p class="vide-demandes" id="dem-vide">Aucune demande en attente.</p>
+        <div class="bulles" id="bulles"></div>
+      </section>
+
+      <!-- Ordinateur : la salle occupe toute la fenêtre, les encarts sont posés par-dessus -->
+      <div class="salle" id="salle">
+        <div class="ajuste" id="ajuste" data-scale="1" data-palier="1">
+          <div class="cadre">
+            <div class="stage stage--off" id="scene" role="group" aria-label="Scène : salle vide, atelier en cours de connexion." aria-describedby="desc-scene">
+              <svg class="base" viewBox="0 0 1296 736" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              <svg class="trajet" viewBox="0 0 1296 736" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline id="trajet" points="" fill="none" stroke="#b8352b" stroke-width="2" stroke-dasharray="3 4"/></svg>
+              <svg class="front" viewBox="0 0 1296 736" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              <!-- Carte « hors ligne » : au centre de la scène, toujours dans la fenêtre (la scène est ajustée à la fenêtre) -->
+              <div class="carte-off" id="carte-off">
+                <h3 id="carte-off-titre">Connexion à l'atelier…</h3>
+                <p id="carte-off-texte">La salle reste vide tant que le suivi n'a pas répondu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="sr-only">La scène dessinée demande JavaScript pour s'afficher. Sans lui, cette page ne peut pas lire le suivi de l'atelier.</p></noscript>
+        <p id="desc-scene" class="sr-only"><span id="desc-fixe">Description : salle claire en bois et papier shoji, fenêtres sur un cerisier en fleur, vingt-trois personnages (le chef d'atelier et les vingt-deux spécialistes de l'équipe). Rangée du haut, de gauche à droite : Direction (salle de réunion avec une grande table, dix chaises, un tableau, et le bureau du Référent code), le bureau du chef d'atelier, la salle des machines, puis Back et données. À gauche : Front et design. Au centre : l'espace commun (archives, imprimante, borne internet) puis, en dessous, un petit coin Repos et café, simple décor. À droite : Qualité, puis l'Atelier plus bas, avec trois colonnes de bureaux. Le bureau de l'atelier est sur le bord droit, avec la file d'attente devant ; le panneau de papier derrière le bureau est un simple décor. Chaque agent a un poste d'attache : quand le suivi ne dit pas qu'il travaille, il reste à son poste avec une petite pose et son état est « Inactif à son poste ». Quatre postes libres, sans agent, ordinateur éteint, et un poste libre de plus pour chaque agent absent de la liste de l'équipe. Chaque personnage est un bouton : son nom, son état et son action sont dans son libellé, et un clic ouvre son détail dans un panneau sur le côté. Quatre encarts sont posés sur la scène : en haut à gauche le retour à l'accueil et la réunion, en haut à droite la dernière mise à jour de la carte Trello, en bas à gauche ce qui attend ton accord, en bas à droite la légende. La liste texte des agents est affichée sur téléphone (largeur inférieure à 700 px).</span> <span id="desc-vivante"></span></p>
+
+        <!-- Coin haut gauche : retour à l'accueil, état de la connexion, réunion et réglage d'animation -->
+        <div class="coin coin-hg" id="coin-hg" role="group" aria-label="Accueil, réunion et réglages">
+          <a class="retour-accueil lien-accueil" href="/">&larr; Retour à l'accueil</a>
+          <p class="indicateur" data-etat="connexion" role="status"><span class="pastille" aria-hidden="true"></span><span class="indicateur-texte">Connexion…</span></p>
+          <button class="coin-bascule" type="button" id="bascule-hg" aria-expanded="false" aria-controls="coin-hg-corps">Réunion et réglages</button>
+          <div class="coin-corps" id="coin-hg-corps" hidden>
+            <div id="slot-reunion"></div>
+            <div id="slot-appairage"></div>
+            <button type="button" class="lien b-mouvement" aria-pressed="false">Moins d'animations</button>
+          </div>
+        </div>
+
+        <!-- Coin haut droit : tableau de la dernière carte Trello (clic : détail) -->
+        <div class="coin coin-hd" id="coin-hd" role="group" aria-label="Dernière carte Trello">
+          <button class="coin-bascule" type="button" id="bascule-hd" aria-expanded="true" aria-controls="carte-coin">Carte Trello</button>
+          <section class="tableau-carte tc-coin" id="carte-coin" aria-label="Dernière mise à jour de la carte"></section>
+        </div>
+
+        <!-- Coin bas gauche : notices (hors ligne, réunion, limite d'usage) et « Ce qui t'attend » (file réelle d'autorisations) -->
+        <div class="coin coin-bg" id="coin-bg" role="group" aria-label="Ce qui t'attend et notices">
+          <div class="notices" id="notices-bg"></div>
+          <section class="attend" id="attend" aria-labelledby="t-attend">
+            <button class="coin-bascule" type="button" id="bascule-bg" aria-expanded="true" aria-controls="attend-corps"><span id="t-attend">Ce qui t'attend<span class="compte" id="attend-compte" aria-label="0 demande">0</span></span></button>
+            <div id="attend-corps">
+              <ol class="attend-liste" id="attend-liste"></ol>
+              <p class="attend-vide" id="attend-vide">Rien n'attend ton accord pour l'instant.</p>
+              <p class="attend-aide" id="attend-aide">Un clic ouvre la demande dans le panneau sur le côté.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Coin bas droit : légende (repliée au départ) -->
+        <div class="coin coin-bd" id="coin-bd" role="group" aria-label="Légende">
+          <button class="coin-bascule" type="button" id="bascule-bd" aria-expanded="false" aria-controls="legende-corps">Légende : action et lieu</button>
+          <div id="legende-corps" hidden>
+            <section class="legende" aria-labelledby="t-leg" tabindex="0">
+              <h3 id="t-leg">Action et lieu</h3>
+              <table>
+                <thead><tr><th scope="col">Ce que dit le suivi</th><th scope="col">Où on le voit</th></tr></thead>
+                <tbody>
+                  <tr><td>Sans tâche, terminé, session fermée</td><td>Inactif à son poste, petite pose</td></tr>
+                  <tr><td>Démarrage d'un agent (SubagentStart)</td><td>À son bureau</td></tr>
+                  <tr><td>Read / Grep / Glob</td><td>Archives (étagère)</td></tr>
+                  <tr><td>Edit / Write</td><td>À son bureau, il tape</td></tr>
+                  <tr><td>Write d'une preuve ou d'un rendu</td><td>Imprimante (« Sort un rendu »)</td></tr>
+                  <tr><td>Bash / PowerShell</td><td>Salle des machines</td></tr>
+                  <tr><td>WebFetch / WebSearch</td><td>Borne internet</td></tr>
+                  <tr><td>Agent (délégation)</td><td>Le chef reste à son bureau, trajet en pointillés</td></tr>
+                  <tr><td>Attend ton autorisation</td><td>File numérotée devant ton bureau ; encart « Ce qui t'attend » ; le détail s'ouvre sur cet agent</td></tr>
+                  <tr><td>Échec d'outil</td><td>Petit nuage au-dessus de l'agent</td></tr>
+                  <tr><td>En attente : limite d'usage (note du hook)</td><td>À son poste, sablier</td></tr>
+                  <tr><td>Réunion convoquée par toi</td><td>Assis autour de la grande table de Direction (affichage décoratif)</td></tr>
+                  <tr><td>Dernière mise à jour de la carte</td><td>Encart « Carte Trello » en haut à droite (clic : détail). Le panneau de papier derrière le bureau de l'atelier est un simple décor.</td></tr>
+                  <tr><td>Poste libre</td><td>Agent absent de la liste de l'équipe : bureau sans agent, écran éteint</td></tr>
+                </tbody>
+              </table>
+              <p class="pied-legende">Les déplacements sont décoratifs. L'état et le texte viennent toujours du suivi réel. Le coin Repos est un décor : aucun agent n'y est envoyé. <span id="pied-legende">Vue locale : elle lit le suivi réel de l'atelier sur ce poste (serveur 127.0.0.1) et n'envoie rien ailleurs. Aucune donnée de démonstration, aucune analytique. Polices Shippori Mincho et Zen Kaku Gothic New (licence OFL).</span></p>
+            </section>
+          </div>
+        </div>
+
+        <!-- Tiroir d'agent : sur le côté opposé au personnage cliqué, par-dessus la scène, fermé par défaut -->
+        <aside class="panneau-lat" id="panneau-lat" data-cote="droite" aria-label="Détail d'un agent" hidden>
+          <section class="panneau" id="panneau" aria-labelledby="p-nom">
+            <button type="button" class="btn-fermer" id="p-fermer">Fermer le détail</button>
+            <h3 id="p-nom" tabindex="-1"></h3>
+            <p class="pole" id="p-pole"></p>
+            <!-- D-a : la demande d'autorisation (Autoriser / Refuser) vient avant le détail pour rester visible sans faire défiler le tiroir -->
+            <div id="slot-demandes"></div>
+            <dl>
+              <dt>Quoi</dt>
+              <dd id="p-quoi"></dd>
+              <dt>Depuis quand</dt>
+              <dd id="p-depuis"></dd>
+              <div id="p-reu-bloc" hidden>
+                <dt>Objet de la réunion</dt>
+                <dd id="p-objet"></dd>
+                <dt>Informations de la réunion</dt>
+                <dd id="p-infos"></dd>
+              </div>
+              <div id="p-role-bloc" hidden>
+                <dt>Rôle (liste de l'équipe)</dt>
+                <dd id="p-role"></dd>
+              </div>
+              <dt>Dernières actions</dt>
+              <dd><ol id="p-actions"></ol></dd>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Liste texte des agents : seule vue sous 700 px. Sur ordinateur elle n'est pas affichée : les boutons des personnages et la description de la scène la remplacent. -->
+    <section class="ecran" id="ecran-liste" aria-labelledby="t-liste">
+      <h2 id="t-liste">Liste des agents</h2>
+      <p class="intro">Les mêmes états que dans la salle, en texte, groupés par pôle. Chaque agent s'ouvre pour montrer depuis quand il est dans cet état et ses dernières actions. Sous 700 px de large, cette liste remplace la scène.</p>
+      <div class="tableau-carte tc-tel" id="carte-tel"></div>
+      <div class="liste-agents" id="liste-agents">
+        <p class="vide" id="liste-vide">Aucun agent à afficher tant que le suivi n'est pas joignable.</p>
+      </div>
+      <section class="autres" id="autres" aria-labelledby="t-autres" hidden>
+        <h3 id="t-autres">Autres agents suivis (hors des 23 personnages)</h3>
+        <ul id="autres-liste"></ul>
+      </section>
+    </section>
+  </main>
+
+  <p class="visuellement-masque sr-only" id="annonce" role="status" aria-live="polite"></p>
+
+  <footer class="pied-page">
+    <p id="pied-texte">Vue locale : elle lit le suivi réel de l'atelier sur ce poste (serveur 127.0.0.1) et n'envoie rien ailleurs. Aucune donnée de démonstration, aucune analytique. Polices Shippori Mincho et Zen Kaku Gothic New (licence OFL).</p>
+  </footer>
+</body>
+</html>
